@@ -1,9 +1,10 @@
 name: cd-pipeline
 on: 
-    workflow_run:
-        workflows: [ci-pipeline]
-        types: [completed]
-        branches: [main]
+    # workflow_run:
+    #     workflows: [ci-pipeline]
+    #     types: [completed]
+    #     branches: [main]
+    workflow_call:
 
 
 jobs:
