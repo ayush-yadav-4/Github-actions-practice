@@ -1,0 +1,24 @@
+name: ci-pipleline
+
+on:
+    push:
+          branches: [advanced]
+jobs:
+     frontend:
+     runs-on: ubuntu-latest
+     working-directory: ./frontend
+     steps:
+       - name: Code Checkout
+         uses: actions/checkout@v7
+       - name: Nodejs set up
+         uses: actions/setup-node@v7
+         with:
+            node-version: 22
+            cache: npm
+            cache_depedency_path: frontend/package-lock.json
+       - name: Install depedencies
+         run: npm install
+         
+   
+       
+   
