@@ -1,26 +1,37 @@
-name: depedency-scan
-on: 
-   workflow_call:
+
+name: dependency-scan
+
+on:
+  workflow_call:
+
 jobs:
-   scan:
-      steps:
-       - name: Code Checkout
-         uses: actions/checkout@v4
+  scan:
+    runs-on: ubuntu-latest
 
-       - name: Setup Nodejs
-         uses: actions/setup-node@v4
-         with:
-           node-version: '20'
-           cache: npm
-           cache-dependency-path: frontend/package-lock.json
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
 
-        - name: Depedency Audit
-          run: npm audit
-          working-directory: ./frontend
+      # Node.js dependency scan
+      - name: Setup Nodejs
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
-        - uses: actions/checkout@v4
-        - uses: actions/setup-go@v5
-          with:
-             go-version: '1.24'
-        - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-          working-directory: ./backend
+      - name: Dependency Audit
+        run: npm audit
+        working-directory: ./frontend
+
+      # Go dependency scan
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: true
+          cache-dependency-path: backend/go.sum
+
+      - name: Go Vulnerability Check
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        working-directory: ./backend
