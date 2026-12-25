@@ -4,5 +4,5 @@ on:
    workflow_dispatch:
 jobs:
     code-quality:
-        uses: ./.github/workflows/Devsecops.yml
+        uses: ./.github/workflows/code-quality.yml
 
