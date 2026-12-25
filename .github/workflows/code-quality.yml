@@ -1,0 +1,56 @@
+name: code-quality
+
+on:
+   workflow_call:
+jobs:
+    sast:
+        runs-on: ubuntu-latest
+        defaults:
+          run: 
+            working-directory: ./frontend
+            
+        steps:
+        - name: Code Checkout
+          uses: actions/checkout@v4
+        - name: Setup Nodejs
+          uses: actions/setup-node@v4
+          with:
+               node-version: '20'
+               cache: true
+               cache-depedency-path: frontend/package-lock.json
+        - name: install npm
+          run: npm ci --legacy-peer-deps 
+        - name: Lint
+          run: npm run lint 
+        - name: Npm test
+          run: npm test
+          
+  sast-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache: true
+          cache-dependency-path: backend/go.sum
+
+      - name: Go Formatter
+        run: go fmt ./...
+
+      - name: Go Vet
+        run: go vet ./...
+
+      - name: Run Tests
+        run: go test ./...
+
+                
+        
+         
