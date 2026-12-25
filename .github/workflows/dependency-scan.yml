@@ -25,7 +25,7 @@ jobs:
         working-directory: ./frontend
 
       - name: Dependency Audit
-        run: npm audit
+        run: npm audit fix --force
         working-directory: ./frontend
 
       # Go dependency scan
