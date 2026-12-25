@@ -13,12 +13,16 @@ jobs:
         uses: actions/checkout@v4
 
       # Node.js dependency scan
-      - name: Setup Nodejs
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.22.2'
+          node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Node Dependencies
+        run: npm ci
+        working-directory: ./frontend
 
       - name: Dependency Audit
         run: npm audit
