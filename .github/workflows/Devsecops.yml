@@ -9,5 +9,7 @@ jobs:
     # secret-scan: 
     #      uses: ./.github/workflows/secret-scan.yml
     dependency-scan: 
-         uses: ./.github/workflows/dependency-scan.yml       
+         uses: ./.github/workflows/dependency-scan.yml    
+    docker-image-scan: 
+         uses: ./.github/workflows/docker-scan.yml            
 
