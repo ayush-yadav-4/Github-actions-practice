@@ -11,5 +11,6 @@ jobs:
     dependency-scan: 
          uses: ./.github/workflows/dependency-scan.yml    
     docker-image-scan: 
-         uses: ./.github/workflows/docker-scan.yml            
+         uses: ./.github/workflows/docker-scan.yml
+         secrets: inherit            
 
