@@ -26,6 +26,18 @@ jobs:
     docker-push:
         needs: [code-quality, code-test, secret-scan, dependency-scan, docker-image-scan, sonar-scan]
         uses: ./.github/workflows/docker-push.yml
-        secrets: inherit    
+        secrets: inherit
+        
+# CD pipeline
+    
+    deploy:
+        needs: [docker-push]
+        uses: ./.github/workflows/cd.yml
+        secrets: inherit   
+
+    dast-scan:
+        needs: [deploy]
+        uses: ./.github/workflows/dast.yml
+        secrets: inherit         
 
 
