@@ -10,7 +10,7 @@ jobs:
 
             - name: sonar cube scan
               uses: SonarSource/sonarqube-scan-action@v8.2.0
-              with:
+              env:
                   
                     SONAR_TOKEN: ${{ secrets.SONAR_SECRET }}
                     SONAR_HOST_URL: ${{ secrets.SONAR_TEST_URL }}
