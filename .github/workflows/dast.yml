@@ -10,9 +10,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run DAST scan
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}    
-          target: ${{ secrets.SONAR_TEST_URL }}
+          target: 'http://44.204.153.99:8080/'
           fail_action: false
           allow_issue_writing: true
