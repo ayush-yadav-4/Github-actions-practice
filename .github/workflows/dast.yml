@@ -1,6 +1,6 @@
 name: Dynamic testing
 on:
-  workflow_run:
+  workflow_call:
 
 jobs:
   dast:
