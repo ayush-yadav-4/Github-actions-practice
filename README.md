@@ -139,6 +139,8 @@ passwords and ports, so the stack won't start without it:
 cp .env.example .env
 ```
 
+Edit `DOCKERHUB_USERNAME` in `.env` to your Docker Hub username.
+
 Then start everything with one command:
 
 ```bash
