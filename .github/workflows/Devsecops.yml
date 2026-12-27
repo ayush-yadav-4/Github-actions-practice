@@ -12,5 +12,8 @@ jobs:
          uses: ./.github/workflows/dependency-scan.yml    
     docker-image-scan: 
          uses: ./.github/workflows/docker-scan.yml
-         secrets: inherit            
+         secrets: inherit 
+    sonar-scan:
+        uses: ./.github/workflows/sonarcube-test.yml
+        secrets: inherit                
 
