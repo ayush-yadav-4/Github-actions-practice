@@ -12,9 +12,19 @@ jobs:
       - name: Code Checkout
         uses: actions/checkout@v7
 
+      - name: Setup Nodejs
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Node Dependencies
+        run: npm install --legacy-peer-deps
+
       - name: Npm test
         run: npm test   
-        
+
   backend-test:
     runs-on: ubuntu-latest
     defaults:
@@ -24,6 +34,13 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: true
+          cache-dependency-path: backend/go.sum
 
       - name: Run Tests
         run: go test ./...
