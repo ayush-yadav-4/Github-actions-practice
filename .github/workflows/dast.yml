@@ -13,6 +13,7 @@ jobs:
         uses: zaproxy/action-baseline@v0.15.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}    
+          docker_name: 'ghcr.io/zaproxy/zaproxy:stable'
           target: 'http://44.204.153.99:8080/'
           fail_action: false
           allow_issue_writing: true
