@@ -1,0 +1,29 @@
+name: code test
+on:
+  workflow_call:
+jobs:
+  frontend-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v7
+
+      - name: Npm test
+        run: npm test   
+        
+  backend-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Run Tests
+        run: go test ./...
